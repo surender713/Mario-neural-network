@@ -49,8 +49,13 @@ def calculateFitness(target, pop):
         for j in range(len(target)):
             if i.genes[j] == target[j]:
                 score += 1
-        i.fitness = score / len(target)
+        # i.fitness = score / len(target)
         
+        # Calculate the raw percentage (0.0 to 1.0)
+        raw_fitness = score / len(target)
+        
+        # Square the result for exponential scaling! 
+        i.fitness = raw_fitness ** 2
 
 def generateMatingPool(pop):
     """Creates a 'lottery pool' favoring higher fitness scores."""
